@@ -1,0 +1,39 @@
+{
+  "name": "dsh-word-complete",
+  "version": "0.1.0",
+  "description": "会话单词自动完成：输入时弹出当前会话出现过的词建议（Notepad++ Word Completion 风格，host + client 一体包）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tuogusa/dsh-word-complete.git"
+  },
+  "homepage": "https://github.com/tuogusa/dsh-word-complete"
+}

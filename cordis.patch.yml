@@ -1,0 +1,4 @@
+# dsh-word-complete bundle patch：dsh plugin add 安装后自动挂载此 loader 行。
+- insert:
+    - id: word-complete
+      name: 'dsh-word-complete'
