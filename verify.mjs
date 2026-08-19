@@ -107,7 +107,13 @@ check("prefixAt: 英文不足2字符不激活", t.prefixAt("h", 1) === null);
 check("prefixAt: 中文1字激活", JSON.stringify(t.prefixAt("标", 1)) === JSON.stringify({ start: 0, end: 1 }));
 check("prefixAt: 行首", JSON.stringify(t.prefixAt("hel", 3)) === JSON.stringify({ start: 0, end: 3 }));
 check("prefixAt: 非法 caret", t.prefixAt("abc", 0) === null && t.prefixAt("abc", 99) === null);
-check("matchWords: 前缀过滤", JSON.stringify(t.matchWords([{ w: "hello", c: 3 }, { w: "help", c: 2 }, { w: "world", c: 1 }], "hel")) === JSON.stringify(["hello", "help"]));
+check("prefixAt: / 后不激活", t.prefixAt("/skill", 6) === null);
+check("prefixAt: \\ 后不激活", t.prefixAt("C:\\Users\\foo", 12) === null);
+check("matchWords: 完全匹配最前且过滤不相关词", JSON.stringify(t.matchWords([{ w: "hello", c: 3 }, { w: "help", c: 2 }, { w: "hell", c: 5 }, { w: "world", c: 1 }], "hell")) === JSON.stringify(["hell", "hello"]));
+check("matchWords: 前缀匹配按附加字符升序", JSON.stringify(t.matchWords([{ w: "hello", c: 3 }, { w: "help", c: 2 }, { w: "world", c: 1 }], "hel")) === JSON.stringify(["help", "hello"]));
+check("matchWords: 以输入内容开头的词才会出现（ds→dsh 系列）", JSON.stringify(t.matchWords([{ w: "dsh", c: 5 }, { w: "dsh_workspace", c: 4 }, { w: "dsh-word-complete", c: 3 }, { w: "workspace", c: 2 }], "ds")) === JSON.stringify(["dsh", "dsh_workspace", "dsh-word-complete"]));
+check("matchWords: 输入内容在后面的词被排除（adds/cards/words）", JSON.stringify(t.matchWords([{ w: "dsh", c: 5 }, { w: "dsh_workspace", c: 4 }, { w: "dsh-word-complete", c: 3 }, { w: "adds", c: 9 }, { w: "cards", c: 8 }, { w: "words", c: 7 }], "ds")) === JSON.stringify(["dsh", "dsh_workspace", "dsh-word-complete"]));
+check("matchWords: 不以输入内容开头的词被过滤", JSON.stringify(t.matchWords([{ w: "receive", c: 5 }, { w: "received", c: 4 }, { w: "receiver", c: 2 }, { w: "hello", c: 1 }], "recieve")) === JSON.stringify([]));
 
 // slot 注册 + inject 工厂
 let reg = null;

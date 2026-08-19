@@ -4,7 +4,7 @@ DeepSeek Harness Web 对话输入框的**词自动补全**插件（Notepad++ Wor
 
 ## 效果
 
-- 在输入框输入词前缀时（英文 ≥ 2 个字符、中文/日文/韩文 ≥ 1 个字符），光标上方弹出最多 8 条建议词，按会话内出现频率降序排列；
+- 在输入框输入词前缀时（英文 ≥ 2 个字符、中文/日文/韩文 ≥ 1 个字符），光标上方弹出最多 8 条建议词；建议**以当前输入内容开头**（前缀匹配），并按**接近程度**升序排列：完全匹配（当前输入词本身）最前，其次附加字符更少（更接近），再词频更高。例如输入 `ds` 会联想 `dsh`、`dsh_workspace`、`dsh-word-complete`，而不会出现 `adds`、`cards`、`words` 这类输入在后面的词；
 - 建议词来源：当前会话中用户与助手消息里出现过的词（英文/数字/下划线序列、中文、日文、韩文分词，过滤纯数字与超短词）；
 - 键盘交互：↑/↓ 循环选择、回车确认插入、ESC 关闭；鼠标悬停高亮、点击确认；
 - 确认后光标自动移到插入词末尾；**回车确认后按 Backspace 会立即重新弹出**（编辑刚插入的词）；空格键完全放行，不影响正常输入；
@@ -14,6 +14,8 @@ DeepSeek Harness Web 对话输入框的**词自动补全**插件（Notepad++ Wor
 
 | 场景 | 行为 |
 |---|---|
+| 词前紧邻 `/` 或 `\` | 不弹出（可能是斜杠命令、文件路径或 URL） |
+| 建议相关性 | 只出现**以当前输入内容开头**的词；`adds`/`cards`/`words` 这类输入在后面的词不显示 |
 | 英文前缀不足 2 字符 | 不弹出（避免干扰） |
 | 中文 1 字 | 即弹出 |
 | 输入法组合（composition）期间 | 不弹出，组合结束恢复 |
@@ -37,9 +39,21 @@ dsh plugin --profile web add github:tuogusa/dsh-word-complete
 
 兼容 Profile：`web`（DSH Web GUI）。安装后重启 DSH 并 `Ctrl+Shift+R` 强刷浏览器。
 
+## 更新
+
+```bash
+# 方式一：CLI 更新（推荐）
+dsh plugin --profile web update dsh-word-complete
+
+# 方式二：重新从 GitHub 源安装/更新
+dsh plugin --profile web add github:tuogusa/dsh-word-complete
+```
+
+> 说明：`dsh plugin` 是 pnpm 的前置转发器，`update` 会按当前依赖声明重新解析该包；通过 `github:tuogusa/dsh-word-complete` 安装时，会更新到仓库默认分支的最新提交。
+
 ## 验证
 
-仓库自带离线验证脚本（27 项断言：分词、词频合并、持久化、bundle 形状、插入事件、前缀检测）：
+仓库自带离线验证脚本（33 项断言：分词、词频合并、持久化、bundle 形状、插入事件、前缀检测、前缀匹配排序）：
 
 ```bash
 node verify.mjs

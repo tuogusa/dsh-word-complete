@@ -1,7 +1,7 @@
 {
   "name": "dsh-word-complete",
-  "version": "0.1.0",
-  "description": "会话单词自动完成：输入时弹出当前会话出现过的词建议（Notepad++ Word Completion 风格，host + client 一体包）",
+  "version": "0.2.0",
+  "description": "会话单词自动完成：输入时按前缀/接近程度弹出当前会话词建议（Notepad++ Word Completion 风格，host + client 一体包）",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
